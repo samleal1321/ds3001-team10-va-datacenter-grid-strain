@@ -42,3 +42,40 @@ Fork this repository once for your team and use the fork as the single record of
 - Confirm that the report links to the repository, `notebook.ipynb`, and the
   data or stable data-access instructions.
 - Confirm that all required project files are committed and pushed.
+
+## Question
+
+Is Virginia's data center boom driving a measurable strain on its electricity grid, and can Virginia's pattern be used to estimate data center electricity use in Texas and Georgia?
+
+## Summary of results
+
+- In 2025, Virginia's commercial electricity sales were **30.1 TWh above the 2010–2019 pattern** (Ridge regression), about **3,430 MW of extra demand every hour of the year**. Residential sales stayed flat over the same period.
+- Dividing that gap by Virginia's data center square footage gives about **74 watts per sqft**. Applied to Texas and Georgia, that estimates about **1,700 MW** and **590 MW** of data center load. In Georgia, 5 of 8 data center counties need more power than their local plants supply.
+- Four models were compared on the same setup (Ridge/Lasso, decision tree, random forest, kNN). The decision tree, random forest and kNN can't predict above their highest training month, so only the linear model gives a fair estimate of the pre-boom pattern.
+
+## Repository structure
+
+```text
+.
+├── README.md
+├── notebook.ipynb            # primary notebook: runs start to finish and reproduces all results
+├── final_report.docx         # final report
+├── data/
+│   ├── README.md             # sources, download dates, and how to recreate the data
+│   ├── raw/                  # original downloads (IM3, EIA-860, EIA-861M, Census counties)
+│   └── cleaned/              # cleaned files created by notebook.ipynb
+├── outputs/                  # charts and result tables created by notebook.ipynb
+└── individual_models/        # each team member's original model, for reference
+```
+
+- `notebook.ipynb` is the primary notebook. It runs from beginning to end and reproduces the results reported in `final_report.docx`.
+- `final_report.docx` is the required report template.
+- `data/` contains all data needed to reproduce the analysis. See `data/README.md` for sources.
+- `individual_models/` holds each member's original model. These were written before the team's shared setup, so the final versions are in `notebook.ipynb`.
+
+## How to run
+
+1. Clone the repository.
+2. Install the packages: `pip install pandas numpy matplotlib scikit-learn openpyxl`
+3. Open `notebook.ipynb` from the repository's main folder and run all cells (about 1 minute).
+   The notebook rebuilds `data/cleaned/` from `data/raw/` and saves charts and tables to `outputs/`.
