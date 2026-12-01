@@ -7,6 +7,7 @@ Fork this repository once for your team and use the fork as the single record of
 - **Project title:** Data Centers and Grid Strain: A Virginia Model Applied to Texas and Georgia
 - **Team members:**  Fabrizzio Espinoza Andia, Sam Leal, Araceli Soto Constancio, Kevin Teng
 - **Repository URL:** https://github.com/samleal1321/ds3001-team10-va-datacenter-grid-strain
+- Migrated to the current repository from https://github.com/KevinT135/DS3001-Final-Project to conform to required template
 
 ## Repository structure
 
